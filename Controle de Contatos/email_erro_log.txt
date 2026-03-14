@@ -1,0 +1,1 @@
+07/03/2026 16:37:05: ERRO SMTP: The SMTP server requires a secure connection or the client was not authenticated. The server response was: 5.7.0 Authentication Required. For more information, go to | StatusCode: MustIssueStartTlsFirst | Inner: 

@@ -1,29 +1,167 @@
-﻿@{
-    ViewData["Title"] = "Criar Contatos";
+﻿@model ContatoModel
+@{
+    ViewData["Title"] = "Criar Contato";
 }
-<div class="text-center">
 
-    <h1 class="display-4">Criar Contato</h1>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <!-- CARD PRINCIPAL - COM SOMBRA SUAVE -->
+            <div class="card border-0 shadow rounded-4">
 
+                <!-- CABEÇALHO COM FUNDO AZUL -->
+                <div class="card-header bg-primary text-white border-0 rounded-top-4 p-5">
+                    <div class="text-center">
+                        <div class="d-inline-flex bg-white bg-opacity-25 rounded-circle p-4 mb-4">
+                            <i class="bi bi-person-plus-fill text-white fs-1"></i>
+                        </div>
+                        <h1 class="display-6 fw-bold mb-2">Novo Contato</h1>
+                        <p class="lead mb-0 opacity-90">Adicione um novo contato à sua lista</p>
+                    </div>
+                </div>
+
+                <!-- CORPO DO FORMULÁRIO - FUNDO BRANCO -->
+                <div class="card-body bg-white p-5">
+                    <form asp-controller="Contato" asp-action="Criar" method="post">
+
+                        <!-- NOME -->
+                        <div class="mb-4">
+                            <label asp-for="Nome" class="form-label fw-bold text-dark mb-2">
+                                <i class="bi bi-person-fill text-primary me-2"></i>NOME
+                            </label>
+                            <input asp-for="Nome" type="text" class="form-control form-control-lg border-0 bg-light"
+                                   placeholder="Digite o nome do contato" />
+                            <span asp-validation-for="Nome" class="text-danger small mt-1"></span>
+                        </div>
+
+                        <!-- E-MAIL -->
+                        <div class="mb-4">
+                            <label asp-for="Email" class="form-label fw-bold text-dark mb-2">
+                                <i class="bi bi-envelope-fill text-primary me-2"></i>E-MAIL
+                            </label>
+                            <input asp-for="Email" type="email" class="form-control form-control-lg border-0 bg-light"
+                                   placeholder="Digite o e-mail do contato" />
+                            <span asp-validation-for="Email" class="text-danger small mt-1"></span>
+                        </div>
+
+                        <!-- CELULAR -->
+                        <div class="mb-5">
+                            <label asp-for="Celular" class="form-label fw-bold text-dark mb-2">
+                                <i class="bi bi-phone-fill text-primary me-2"></i>CELULAR
+                            </label>
+                            <input asp-for="Celular" type="text" class="form-control form-control-lg border-0 bg-light"
+                                   placeholder="Digite o celular do contato" />
+                            <span asp-validation-for="Celular" class="text-danger small mt-1"></span>
+                        </div>
+
+                        <!-- BOTÕES -->
+                        <div class="d-grid gap-3">
+                            <button type="submit" class="btn btn-primary btn-lg py-3 fw-bold">
+                                <i class="bi bi-check-circle-fill me-2"></i>ADICIONAR CONTATO
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg py-3 fw-bold">
+                                <i class="bi bi-arrow-left-circle me-2"></i>VOLTAR PARA LISTA
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- RODAPÉ -->
+                <div class="card-footer bg-light border-0 rounded-bottom-4 p-4 text-center">
+                    <div class="d-flex align-items-center justify-content-center">
+                        <i class="bi bi-info-circle-fill text-primary me-2 fs-5"></i>
+                        <span class="fw-semibold text-secondary">Todos os campos são obrigatórios</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
-<form>
+<!-- CSS EMBUTIDO PARA GARANTIR VISIBILIDADE -->
+<style>
+    /* RESET DE VISIBILIDADE */
+    .form-label {
+        font-size: 1rem !important;
+        color: #000000 !important;
+        opacity: 1 !important;
+        font-weight: 700 !important;
+        margin-bottom: 0.5rem !important;
+    }
 
-    <div class="form-group">
-        <label for="nome">Nome</label>
-        <input type="text" class="form-control" placeholder="Digite o nome do contato">
-    </div>
- 
-    <div class="form-group">
-        <label for="email">E-mail</label>
-        <input type="text" class="form-control" placeholder="Digite o e-mail do contato">
-    </div>
+    .form-control {
+        background-color: #f0f2f5 !important;
+        border: none !important;
+        border-radius: 12px !important;
+        padding: 15px 20px !important;
+        font-size: 1.1rem !important;
+        color: #000000 !important;
+        font-weight: 500 !important;
+    }
 
-    <div class="form-group">
-        <label for="celular">Celular</label>
-        <input type="text" class="form-control" placeholder="Digite o celular do contato">
-    </div>
+        .form-control::placeholder {
+            color: #6c757d !important;
+            font-weight: 400 !important;
+            opacity: 0.8 !important;
+        }
 
-    <button type="submit" class="btn btn-primary w-100">Adicionar</button>
-    <a class= "btn btn-secondary w-100" asp-controller="Contato" asp-action="Index" role="button">Voltar</a>
-</form>
+        .form-control:focus {
+            background-color: #ffffff !important;
+            box-shadow: 0 0 0 4px rgba(26,115,232,0.2) !important;
+            outline: none !important;
+        }
+
+    .btn-primary {
+        background-color: #1a73e8 !important;
+        border: none !important;
+        font-size: 1.1rem !important;
+        padding: 15px !important;
+        border-radius: 12px !important;
+        font-weight: 700 !important;
+    }
+
+        .btn-primary:hover {
+            background-color: #0d47a1 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26,115,232,0.4) !important;
+        }
+
+    .btn-outline-secondary {
+        border: 2px solid #dee2e6 !important;
+        color: #495057 !important;
+        font-size: 1.1rem !important;
+        padding: 15px !important;
+        border-radius: 12px !important;
+        font-weight: 700 !important;
+        background-color: transparent !important;
+    }
+
+        .btn-outline-secondary:hover {
+            background-color: #f8f9fa !important;
+            border-color: #1a73e8 !important;
+            color: #1a73e8 !important;
+            transform: translateY(-2px);
+        }
+
+    .card-header {
+        background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+    }
+
+        .card-header p {
+            color: rgba(255, 255, 255, 0.95) !important;
+            font-size: 1.2rem !important;
+        }
+
+    .bg-light {
+        background-color: #f0f2f5 !important;
+    }
+
+    .text-secondary {
+        color: #2c3e50 !important;
+        font-size: 1rem !important;
+    }
+
+    .bi {
+        vertical-align: middle;
+    }
+</style>

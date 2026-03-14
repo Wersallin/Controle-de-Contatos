@@ -1,0 +1,25 @@
+﻿@model UsuarioModel
+
+@{
+    ViewData["Title"] = "Confirmação de Exclusão";
+}
+
+<div class="container text-center">
+    <div class="card">
+        <div class="card-header">
+            <h3>Confirmação de Exclusão</h3>
+        </div>
+        <div class="card-body">
+            <p>Realmente deseja apagar o Usuário de <strong>@Model.Name</strong>?</p>
+            <p>Email: @Model.Email</p>
+            <p>Login: @Model.Login</p>
+        </div>
+        <div class="card-footer">
+            <a class="btn btn-primary" asp-action="Index" asp-controller="Usuario">Cancelar</a>
+
+            <form asp-action="Apagar" asp-controller="Usuario" asp-route-id="@Model.Id" method="post" style="display: inline;">
+                <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+            </form>
+        </div>
+    </div>
+</div>

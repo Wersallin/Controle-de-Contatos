@@ -1,9 +1,11 @@
-using System.Diagnostics;
+using Controle_de_Contatos.Filters;
 using Controle_de_Contatos.Models;
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
 
 namespace Controle_de_Contatos.Controllers
 {
+    [PaginaParaUsuarioLogado]
     public class HomeController : Controller
     {
         public IActionResult Index()
