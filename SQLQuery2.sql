@@ -1,0 +1,1 @@
+﻿UPDATE Contatos SET Ativo = 1 WHERE Ativo = 0

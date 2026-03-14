@@ -1,0 +1,298 @@
+﻿@using Controle_de_Contatos.Enums
+@model List<UsuarioModel>
+@{
+    ViewData["Title"] = "Listagem de Usuários";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex align-items-center">
+                <div class="bg-primary rounded-circle p-3 me-3">
+                    <i class="bi bi-people-fill text-white fs-3"></i>
+                </div>
+                <div>
+                    <h1 class="display-5 fw-bold text-primary mb-0">Gerenciar Usuários</h1>
+                    <p class="text-muted mb-0">Visualize e gerencie todos os usuários do sistema</p>
+                </div>
+            </div>
+            <hr class="mt-3" />
+        </div>
+    </div>
+
+    <!-- CARDS DE ESTATÍSTICAS (USANDO stats-card) -->
+    <div class="row mb-4 g-4">
+        <div class="col-md-4">
+            <div class="stats-card primary">
+                <div class="stats-title">
+                    <i class="bi bi-people-fill me-2"></i>Total de Usuários
+                </div>
+                <h3 class="stats-number">@Model.Count()</h3>
+                <small>Usuários cadastrados</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stats-card success">
+                <div class="stats-title">
+                    <i class="bi bi-shield-fill-check me-2"></i>Administradores
+                </div>
+                <h3 class="stats-number">@Model.Count(u => u.Perfil == PerfilEnum.Admin)</h3>
+                <small>Com acesso total</small>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stats-card info">
+                <div class="stats-title">
+                    <i class="bi bi-person-badge me-2"></i>Usuários Padrão
+                </div>
+                <h3 class="stats-number">@Model.Count(u => u.Perfil == PerfilEnum.Padrao)</h3>
+                <small>Acesso limitado</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- BARRA DE AÇÕES -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center bg-light p-3 rounded-3">
+                <a class="btn btn-primary btn-lg" asp-action="Criar">
+                    <i class="bi bi-plus-circle-fill me-2"></i>Novo Usuário
+                </a>
+
+                <form asp-action="Index" method="get" class="d-flex">
+                    <div class="input-group" style="width: 300px;">
+                        <input type="text" name="termoBusca" class="form-control"
+                               placeholder="Buscar usuário..." value="@ViewBag.TermoBusca" />
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-search"></i>
+                        </button>
+                        @if (!string.IsNullOrEmpty(ViewBag.TermoBusca))
+                        {
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="bi bi-x-circle"></i>
+                            </a>
+                        }
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULTADO DA BUSCA -->
+    @if (!string.IsNullOrEmpty(ViewBag.ResultadoBusca))
+    {
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <i class="bi bi-info-circle-fill me-2"></i>@ViewBag.ResultadoBusca
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- TABELA DE USUÁRIOS (USANDO table-usuarios) -->
+    <div class="table-responsive">
+        <table class="table-usuarios">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>E-mail</th>
+                    <th>Login</th>
+                    <th>Perfil</th>
+                    <th>Contatos</th>
+                    <th>Cadastro</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var usuario in Model)
+                    {
+                        <tr>
+                            <td><span class="fw-bold text-primary">#@usuario.Id</span></td>
+                            <td class="fw-bold">@usuario.Name</td>
+                            <td>@usuario.Email</td>
+                            <td>@usuario.Login</td>
+                            <td>
+                                @if (usuario.Perfil == PerfilEnum.Admin)
+                                {
+                                    <span class="badge-admin">
+                                        <i class="bi bi-shield-fill-check me-1"></i>Administrador
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge-padrao">
+                                        <i class="bi bi-person me-1"></i>Padrão
+                                    </span>
+                                }
+                            </td>
+                            <td>
+                                <button class="btn btn-info btn-sm" onclick="verContatos(@usuario.Id, '@usuario.Name')">
+                                    <i class="bi bi-eye me-1"></i> Ver
+                                </button>
+                            </td>
+                            <td>
+                                <span class="data-cadastro">
+                                    <i class="bi bi-calendar3 me-1"></i>
+                                    @usuario.DataCadastro.ToString("dd/MM/yyyy")
+                                    <br>
+                                    <small class="text-muted">@usuario.DataCadastro.ToString("HH:mm")</small>
+                                </span>
+                            </td>
+                            <td>
+                                <div class="d-flex">
+                                    <a asp-action="Editar" asp-route-id="@usuario.Id"
+                                       class="btn btn-warning btn-sm me-1" title="Editar">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a asp-action="ApagarConfirmacao" asp-route-id="@usuario.Id"
+                                       class="btn btn-danger btn-sm" title="Excluir">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8" class="text-center py-5">
+                            <i class="bi bi-emoji-frown display-1 text-muted"></i>
+                            <h3 class="mt-3 text-muted">Nenhum usuário encontrado</h3>
+                            <p class="lead">Comece adicionando um novo usuário ao sistema</p>
+                            <a asp-action="Criar" class="btn btn-primary btn-lg mt-3">
+                                <i class="bi bi-plus-circle me-2"></i>Adicionar Primeiro Usuário
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <!-- Modal de Contatos -->
+    <div class="modal fade" id="modalContatos" tabindex="-1" aria-labelledby="modalContatosLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="modalContatosLabel">
+                        <i class="bi bi-telephone me-2"></i>Contatos do Usuário
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-3" id="loadingSpinner" style="display: none;">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Carregando...</span>
+                        </div>
+                        <p class="mt-2">Carregando contatos...</p>
+                    </div>
+
+                    <div id="usuarioInfo" class="alert alert-info mb-3" style="display: none;">
+                        <i class="bi bi-person-circle me-2"></i>
+                        <strong id="usuarioNome"></strong> -
+                        <span id="totalContatos"></span> contato(s)
+                    </div>
+
+                    <div id="semContatos" class="alert alert-warning" style="display: none;">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        Este usuário não possui contatos cadastrados.
+                    </div>
+
+                    <div class="table-responsive" id="tabelaContatos" style="display: none;">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>E-mail</th>
+                                    <th>Celular</th>
+                                </tr>
+                            </thead>
+                            <tbody id="listaContatosBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle me-2"></i>Fechar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+@section Scripts {
+    <script>
+        // Script para desabilitar DataTables
+        $(document).ready(function() {
+            $('#myTable').removeClass('dataTable');
+            $('#myTable').removeAttr('style');
+
+            if ($.fn.DataTable && $.fn.DataTable.isDataTable('#myTable')) {
+                $('#myTable').DataTable().destroy();
+            }
+            $.fn.DataTable = undefined;
+
+            console.log("Página carregada, modal disponível?");
+            console.log("Modal:", $('#modalContatos').length);
+        });
+
+        function verContatos(id, nome) {
+            console.log("Clicou em VER:", id, nome);
+
+            // Limpa a tabela
+            $('#listaContatosBody').empty();
+
+            // Mostra loading
+            $('#loadingSpinner').show();
+            $('#tabelaContatos, #semContatos, #usuarioInfo').hide();
+
+            // Abre a modal usando jQuery
+            $('#modalContatos').modal('show');
+
+            // Faz a requisição
+            $.ajax({
+                url: '/Usuario/ListarContatos',
+                type: 'GET',
+                data: { usuarioId: id },
+                success: function(data) {
+                    console.log("Dados recebidos:", data);
+                    $('#loadingSpinner').hide();
+
+                    if (data.sucesso) {
+                        $('#usuarioNome').text(data.usuario);
+                        $('#totalContatos').text(data.total);
+                        $('#usuarioInfo').show();
+
+                        if (data.contatos && data.contatos.length > 0) {
+                            $.each(data.contatos, function(i, c) {
+                                $('#listaContatosBody').append(`
+                                    <tr>
+                                        <td>${c.nome}</td>
+                                        <td>${c.email}</td>
+                                        <td>${c.celular}</td>
+                                    </tr>
+                                `);
+                            });
+                            $('#tabelaContatos').show();
+                        } else {
+                            $('#semContatos').show();
+                        }
+                    }
+                },
+                error: function(err) {
+                    console.error("Erro:", err);
+                    $('#loadingSpinner').hide();
+                    alert("Erro ao carregar contatos");
+                }
+            });
+        }
+    </script>
+}

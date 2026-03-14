@@ -1,0 +1,78 @@
+﻿@using Controle_de_Contatos.Enums
+@model AlterarSenhaModel
+
+@{
+    ViewData["Title"] = "Alterar Senha";
+}
+
+<div class="alterar-senha-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="alterar-senha-card">
+                    <div class="login-header">
+                        <div class="login-logo">
+                            <i class="bi bi-shield-lock"></i>
+                        </div>
+                        <h2>Alterar Senha</h2>
+                        <p>Escolha uma nova senha segura</p>
+                    </div>
+
+                    <form asp-controller="AlterarSenha" asp-action="Alterar" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-4">
+                            <label asp-for="SenhaAtual" class="form-label">
+                                <i class="bi bi-lock me-2"></i>Senha Atual
+                            </label>
+                            <input asp-for="SenhaAtual" type="password" class="form-control" placeholder="Digite sua senha atual" required />
+                            <span asp-validation-for="SenhaAtual" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="NovaSenha" class="form-label">
+                                <i class="bi bi-key me-2"></i>Nova Senha
+                            </label>
+                            <input asp-for="NovaSenha" type="password" class="form-control" placeholder="Digite a nova senha" required />
+                            <span asp-validation-for="NovaSenha" class="text-danger"></span>
+                            <small class="form-text text-muted">
+                                <i class="bi bi-info-circle me-1"></i>
+                                A senha deve ter pelo menos 6 caracteres.
+                            </small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="ConfirmarNovaSenha" class="form-label">
+                                <i class="bi bi-check-circle me-2"></i>Confirmar Nova Senha
+                            </label>
+                            <input asp-for="ConfirmarNovaSenha" type="password" class="form-control" placeholder="Confirme a nova senha" required />
+                            <span asp-validation-for="ConfirmarNovaSenha" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-3">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-check-circle me-2"></i>Alterar Senha
+                            </button>
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-secondary btn-lg">
+                                <i class="bi bi-x-circle me-2"></i>Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // Auto-hide alerts after 5 seconds
+        setTimeout(function() {
+            $('.alert').fadeOut('slow');
+        }, 5000);
+    </script>
+}

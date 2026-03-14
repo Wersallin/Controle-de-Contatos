@@ -1,36 +1,762 @@
-html {
-    font-size: 14px;
+/* Site.css - Tema Azul e Branco Moderno */
+
+:root {
+    --primary-color: #1a73e8;
+    --primary-dark: #0d47a1;
+    --primary-light: #e8f0fe;
+    --secondary-color: #34a853;
+    --danger-color: #ea4335;
+    --warning-color: #fbbc04;
+    --dark-color: #202124;
+    --light-color: #ffffff;
+    --gray-color: #f1f3f4;
+    --text-color: #3c4043;
+    --border-radius: 10px;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html, body {
-    height: 100%;
+/* Reset e Estilos Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8f0fe 100%);
+    color: var(--text-color);
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* Container Principal */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/* Cards Modernos */
+.card {
+    background: var(--light-color);
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    overflow: hidden;
+    margin-bottom: 20px;
 }
 
-footer {
+    .card:hover {
+        box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        transform: translateY(-2px);
+    }
+
+.card-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 15px 20px;
+    border: none;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+/* Navbar Moderna */
+.navbar {
+    background: white !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--primary-color) !important;
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+}
+
+.navbar-nav .nav-link {
+    color: var(--text-color) !important;
+    font-weight: 500;
+    padding: 8px 15px !important;
+    margin: 0 5px;
+    border-radius: 20px;
+    transition: var(--transition);
+}
+
+    .navbar-nav .nav-link:hover {
+        background: var(--primary-light);
+        color: var(--primary-color) !important;
+        transform: translateY(-2px);
+    }
+
+    .navbar-nav .nav-link.active {
+        background: var(--primary-color);
+        color: white !important;
+    }
+
+/* Botões Modernos */
+.btn {
+    border: none;
+    border-radius: 25px;
+    padding: 10px 25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+    .btn::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: translate(-50%, -50%);
+        transition: width 0.3s, height 0.3s;
+    }
+
+    .btn:hover::after {
+        width: 200px;
+        height: 200px;
+    }
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+}
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(26, 115, 232, 0.4);
+    }
+
+.btn-secondary {
+    background: var(--gray-color);
+    color: var(--text-color);
+}
+
+    .btn-secondary:hover {
+        background: #e0e0e0;
+        transform: translateY(-2px);
+    }
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--danger-color) 0%, #d93025 100%);
+    color: white;
+}
+
+    .btn-danger:hover {
+        background: linear-gradient(135deg, #d93025 0%, var(--danger-color) 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(234, 67, 53, 0.4);
+    }
+
+.btn-success {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #2d7a4b 100%);
+    color: white;
+}
+
+/* Formulários Modernos */
+.form-control {
+    border: 2px solid var(--gray-color);
+    border-radius: 25px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    transition: var(--transition);
+    background: white;
+}
+
+    .form-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+        outline: none;
+    }
+
+.form-label {
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.table {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+    .table thead {
+        background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+        color: white;
+    }
+
+        .table thead th {
+            padding: 15px;
+            font-weight: 600;
+        }
+
+    .table tbody tr:hover {
+        background-color: #f1f3f4;
+    }
+
+/* Alertas Modernos */
+.alert {
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    position: relative;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    color: #155724;
+    border-left: 4px solid #28a745;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    color: #721c24;
+    border-left: 4px solid var(--danger-color);
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeeba 100%);
+    color: #856404;
+    border-left: 4px solid var(--warning-color);
+}
+
+/* Página de Login Especial */
+.login-page {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 40px;
+    max-width: 400px;
+    width: 100%;
+    animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+    .login-header h2 {
+        color: var(--primary-color);
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .login-header p {
+        color: var(--text-color);
+        opacity: 0.8;
+    }
+
+.login-logo {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: white;
+    font-size: 2rem;
+}
+
+/* Página de Alterar Senha Especial */
+.alterar-senha-page {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.alterar-senha-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    padding: 30px;
+    max-width: 500px;
+    width: 100%;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Footer Moderno */
+.footer {
+    background: white;
+    padding: 20px 0;
     margin-top: auto;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    color: var(--text-color);
+    font-size: 0.9rem;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 15px;
+    }
+
+    .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .navbar-nav .nav-link {
+        text-align: center;
+    }
+}
+
+/* Animações */
+.fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+.slide-in {
+    animation: slideIn 0.5s ease;
+}
+
+/* Loading Spinner */
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--gray-color);
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Scrollbar Personalizada */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--gray-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 5px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--primary-dark);
+    }
+
+/* ===== BOTÃO FECHAR DOS ALERTAS ===== */
+.alert .btn-close {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    left: auto; /* Garante que não fique na esquerda */
+    transform: translateY(-50%);
+    padding: 8px;
+    background-size: 1em;
+    opacity: 0.6;
+    transition: all 0.2s;
+    z-index: 10;
+}
+
+    .alert .btn-close:hover {
+        opacity: 1;
+        transform: translateY(-50%) scale(1.1);
+    }
+
+/* Garantir que o alerta tenha padding para o botão */
+.alert-dismissible {
+    padding-right: 50px !important; /* Espaço para o botão */
+    position: relative;
+}
+
+/* Ícone e texto alinhados (você já tem, mas vou reforçar) */
+.alert .d-flex {
+    gap: 12px;
+    align-items: center;
+}
+
+.alert i {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.alert strong {
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+/* Para mobile */
+@media (max-width: 768px) {
+    .alert {
+        padding: 12px 16px;
+    }
+
+        .alert i {
+            font-size: 1.2rem;
+        }
+
+        .alert .btn-close {
+            right: 12px;
+        }
+
+
+    /* Modal de Contatos */
+    .modal-header {
+        border-bottom: none;
+        border-radius: 8px 8px 0 0;
+    }
+
+    .modal-content {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .modal-body {
+        padding: 20px;
+        max-height: 400px;
+        overflow-y: auto;
+    }
+
+    .modal-footer {
+        border-top: 1px solid #eee;
+        padding: 15px;
+    }
+
+    /* Animação de loading */
+    .spinner-border {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    /* Linhas da tabela de contatos */
+    #listaContatosBody tr {
+        transition: background-color 0.3s;
+    }
+
+        #listaContatosBody tr:hover {
+            background-color: #f5f5f5;
+        }
+}
+
+
+/* ===== MELHORIAS NA TABELA DE USUÁRIOS ===== */
+
+/* Cards de estatísticas */
+.stats-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    padding: 20px;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+
+    .stats-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .stats-card .stats-title {
+        font-size: 1rem;
+        opacity: 0.9;
+        margin-bottom: 10px;
+    }
+
+    .stats-card .stats-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin: 0;
+    }
+
+    /* Cards individuais para cada estatística */
+    .stats-card.primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .stats-card.success {
+        background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+        color: #333;
+    }
+
+    .stats-card.info {
+        background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+        color: #333;
+    }
+
+/* Tabela melhorada */
+.table-usuarios {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    margin-top: 20px;
+}
+
+    /* Links de e-mail e telefone */
+    .table-usuarios a {
+        transition: all 0.3s;
+    }
+
+        .table-usuarios a:hover {
+            transform: translateX(5px);
+            text-decoration: underline !important;
+        }
+
+        .table-usuarios a i {
+            font-size: 1rem;
+        }
+
+    .table-usuarios thead th {
+        background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+        color: white;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        letter-spacing: 0.5px;
+        padding: 15px;
+        border: none;
+    }
+
+        .table-usuarios thead th:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+
+        .table-usuarios thead th:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+
+    .table-usuarios tbody tr {
+        background: white;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        transition: all 0.3s;
+        border-radius: 10px;
+    }
+
+        .table-usuarios tbody tr:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+    .table-usuarios tbody td {
+        padding: 15px;
+        border: none;
+        font-size: 1rem;
+        color: #333;
+    }
+
+        .table-usuarios tbody td:first-child {
+            border-radius: 10px 0 0 10px;
+            font-weight: 600;
+            color: #1a73e8;
+        }
+
+        .table-usuarios tbody td:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+
+/* Badges de perfil */
+.badge-admin {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.badge-padrao {
+    background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+    color: #333;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+/* Botões de ação */
+.btn-acao {
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin: 0 3px;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+}
+
+    .btn-acao:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn-acao i {
+        margin-right: 5px;
+    }
+
+/* Data de cadastro */
+.data-cadastro {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Número de contatos */
+.contatos-badge {
+    background: #e8f0fe;
+    color: #1a73e8;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+    /* FORÇAR MODAL FUNCIONAR CORRETAMENTE */
+    .modal-backdrop {
+        z-index: 1040 !important;
+    }
+
+    .modal {
+        z-index: 1050 !important;
+    }
+
+        .modal.fade .modal-dialog {
+            transition: transform 0.3s ease-out !important;
+
+        }
+
+.table-usuarios td {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ===== PÁGINA INICIAL ===== */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+}
+
+.home-stats-card {
+    padding: 30px 20px;
+    border-radius: 15px;
+    color: white;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+    .home-stats-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    .home-stats-card i {
+        opacity: 0.9;
+    }
+
+    .home-stats-card.primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .home-stats-card.success {
+        background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+        color: #333;
+    }
+
+    .home-stats-card.info {
+        background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+        color: #333;
+    }
+
+.feature-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-radius: 15px !important;
+}
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+    }
+
+.feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
 }

@@ -6,7 +6,101 @@ a.navbar-brand {
   text-align: center;
   word-break: break-all;
 }
+/* Alertas Personalizados */
+.alert {
+    border: none;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    position: relative;
+    animation: slideInDown 0.4s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-left: 5px solid;
+}
 
+.alert-success {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    color: #2e7d32;
+    border-left-color: #2e7d32;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+    color: #c62828;
+    border-left-color: #c62828;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+    color: #f57f17;
+    border-left-color: #f57f17;
+}
+
+.alert-info {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    color: #1565c0;
+    border-left-color: #1565c0;
+}
+
+/* Ícone e texto alinhados */
+.alert .d-flex {
+    gap: 12px;
+}
+
+.alert i {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.alert strong {
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+/* Botão de fechar - LADO DIREITO (correto) */
+.alert .btn-close {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    padding: 8px;
+    background-size: 1em;
+    opacity: 0.6;
+    transition: all 0.2s;
+}
+
+    .alert .btn-close:hover {
+        opacity: 1;
+        transform: translateY(-50%) scale(1.1);
+    }
+
+/* Animações */
+@keyframes slideInDown {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Para mobile */
+@media (max-width: 768px) {
+    .alert {
+        padding: 12px 16px;
+    }
+
+        .alert i {
+            font-size: 1.2rem;
+        }
+
+        .alert .btn-close {
+            right: 12px;
+        }
+}
 a {
   color: #0077cc;
 }
